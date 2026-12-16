@@ -3,3 +3,6 @@ Flask
 Flask-SocketIO
 Werkzeug
 jsonify
+gunicorn
+Flask-SocketIO
+simple-websocket
