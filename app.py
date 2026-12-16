@@ -7,11 +7,22 @@ from flask import (
     url_for,
     session
 )
-
-from flask import jsonify
-
 import sqlite3
 import os
+
+from flask import jsonify
+from flask_socketio import SocketIO
+
+app = Flask(__name__)
+
+app.config["SECRET_KEY"] = "9fK7vP2xL8mQ4zR6wN3cY5hJ1aB0dE7uT6sG9kX2pV8mF4qZ"
+
+socketio = SocketIO(
+    app,
+    async_mode="threading",
+    cors_allowed_origins="*"
+)
+
 
 from werkzeug.security import (
     generate_password_hash,
