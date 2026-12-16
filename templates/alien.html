@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alien Invasion | Fighter Squadron</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/Logo.png') }}">
+
+    <style>
+
+        .alien-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .alien-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #8cb7d9;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .alien-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .alien-title .eyebrow {
+            color: #a78bfa;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .alien-title h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 45px);
+            margin: 15px 0;
+            color: #f0eaff;
+            letter-spacing: 3px;
+        }
+
+        .alien-title h1 span {
+            color: #a78bfa;
+        }
+
+        .alien-title p {
+            color: #91a2b9;
+            font-size: 13px;
+        }
+
+        /* OPPONENT PANEL */
+
+        .opponent-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(167,139,250,.3);
+            border-radius: 15px;
+            background: rgba(20,20,45,.65);
+        }
+
+        .alien-avatar {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            background: radial-gradient(circle, #563c9c, #16122b);
+            border: 2px solid #a78bfa;
+            box-shadow: 0 0 25px #a78bfa55;
+        }
+
+        .alien-details h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #c4b5fd;
+        }
+
+        .alien-details p {
+            margin-top: 7px;
+            color: #8c9ab0;
+            font-size: 11px;
+        }
+
+        .alien-online {
+            color: #a78bfa !important;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* SCOREBOARD */
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .score-card {
+            padding: 17px;
+            background: rgba(15,25,42,.85);
+            border: 1px solid #263d5a;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .score-card.active {
+            border-color: #a78bfa;
+            box-shadow: 0 0 15px #a78bfa33;
+        }
+
+        .score-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .human-name {
+            color: #ff5b68;
+        }
+
+        .alien-name {
+            color: #c4b5fd;
+        }
+
+        .score-card strong {
+            font-size: 30px;
+            color: white;
+        }
+
+        /* GAME AREA */
+
+        .game-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-status {
+            margin-bottom: 20px;
+            min-height: 24px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #c4b5fd;
+        }
+
+        .thinking {
+            color: #a78bfa;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: .35; }
+        }
+
+        .board-wrapper {
+            padding: 12px;
+            background: linear-gradient(145deg, #273e76, #111c45);
+            border: 2px solid #6475c9;
+            border-radius: 18px;
+            box-shadow: 0 15px 50px #0009,
+                        0 0 25px #7660ff22;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .cell {
+            width: clamp(36px, 8vw, 70px);
+            height: clamp(36px, 8vw, 70px);
+            border-radius: 50%;
+            background: #080f20;
+            border: 2px solid #34436d;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cell:hover:not(.red):not(.yellow) {
+            background: #1b2949;
+            border-color: #a78bfa;
+        }
+
+        .cell.red {
+            background: radial-gradient(circle at 35% 30%, #ff9aa2, #ed394b 70%);
+            border-color: #ff8995;
+            box-shadow: 0 0 12px #ff425c88;
+        }
+
+        .cell.yellow {
+            background: radial-gradient(circle at 35% 30%, #e0d4ff, #9264e8 70%);
+            border-color: #c4b5fd;
+            box-shadow: 0 0 12px #a78bfa99;
+        }
+
+        .cell.winner {
+            animation: winnerPulse .6s infinite alternate;
+        }
+
+        @keyframes winnerPulse {
+            from { filter: brightness(1); }
+            to { filter: brightness(2); }
+        }
+
+        /* CONTROLS */
+
+        .controls {
+            width: 100%;
+            max-width: 520px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            border: 1px solid #6653a8;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #241d48;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .control-btn:hover {
+            background: #4c3985;
+        }
+
+        .difficulty {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .difficulty label {
+            color: #8fa5c0;
+            font-size: 11px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .difficulty select {
+            padding: 10px 15px;
+            background: #111a30;
+            color: #c4b5fd;
+            border: 1px solid #7660c8;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .game-message {
+            text-align: center;
+            margin-top: 22px;
+            color: #9aabc0;
+            font-size: 11px;
+            letter-spacing: 1px;
+            min-height: 20px;
+        }
+
+        @media(max-width: 500px) {
+
+            .alien-container {
+                padding: 20px 10px;
+            }
+
+            .board {
+                gap: 5px;
+            }
+
+            .board-wrapper {
+                padding: 7px;
+            }
+
+            .opponent-panel {
+                padding: 13px;
+            }
+
+            .alien-avatar {
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SPACE BACKGROUND -->
+
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <main class="alien-container">
+
+        <!-- HEADER -->
+
+        <header class="alien-header">
+
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                ← COMMAND CENTER
+            </a>
+
+            <span class="dash-status">
+                <span class="dash-live-dot"></span>
+                AI SYSTEM ONLINE
+            </span>
+
+        </header>
+
+
+        <!-- TITLE -->
+
+        <section class="alien-title">
+
+            <span class="eyebrow">
+                FIGHTER SQUADRON // OPERATION 02
+            </span>
+
+            <h1>
+                ALIEN <span>INVASION</span>
+            </h1>
+
+            <p>
+                Your intelligence versus extraterrestrial intelligence.
+            </p>
+
+        </section>
+
+
+        <!-- ALIEN PROFILE -->
+
+        <section class="opponent-panel">
+
+            <div class="alien-avatar">
+                👽
+            </div>
+
+            <div class="alien-details">
+
+                <h3>ALIEN INTELLIGENCE UNIT</h3>
+
+                <p>ARTIFICIAL INTELLIGENCE OPPONENT</p>
+
+                <p class="alien-online">
+                    ● CONNECTION ESTABLISHED
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DIFFICULTY -->
+
+        <div class="difficulty">
+
+            <label for="difficulty">
+                AI DIFFICULTY
+            </label>
+
+            <select id="difficulty">
+
+                <option value="easy">
+                    EASY
+                </option>
+
+                <option value="medium" selected>
+                    MEDIUM
+                </option>
+
+                <option value="hard">
+                    HARD
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SCOREBOARD -->
+
+        <section class="scoreboard">
+
+            <div class="score-card active" id="humanCard">
+
+                <h3 class="human-name">
+                    YOU // RED
+                </h3>
+
+                <strong id="humanScore">0</strong>
+
+            </div>
+
+
+            <div class="score-card" id="alienCard">
+
+                <h3 class="alien-name">
+                    ALIEN // YELLOW
+                </h3>
+
+                <strong id="alienScore">0</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- GAME -->
+
+        <section class="game-layout">
+
+            <div class="game-status" id="gameStatus">
+                YOUR TURN - SELECT A COLUMN
+            </div>
+
+            <div class="board-wrapper">
+
+                <div class="board" id="board"></div>
+
+            </div>
+
+
+            <div class="controls">
+
+                <button class="control-btn"
+                        onclick="newGame()">
+                    NEW MISSION
+                </button>
+
+                <button class="control-btn"
+                        onclick="resetScores()">
+                    RESET SCORES
+                </button>
+
+            </div>
+
+            <p class="game-message" id="gameMessage">
+                CONNECT FOUR TOKENS TO WIN.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- GAME LOGIC -->
+
+    <script>
+
+        const ROWS = 6;
+        const COLS = 7;
+
+        const HUMAN = 1;
+        const AI = 2;
+
+        let board = [];
+        let currentPlayer = HUMAN;
+
+        let gameOver = false;
+        let aiThinking = false;
+
+        let humanScore = 0;
+        let alienScore = 0;
+
+        const boardElement =
+            document.getElementById("board");
+
+        const statusElement =
+            document.getElementById("gameStatus");
+
+        const messageElement =
+            document.getElementById("gameMessage");
+
+        const difficultyElement =
+            document.getElementById("difficulty");
+
+
+        // INITIALIZE GAME
+
+        function newGame() {
+
+            board = Array.from(
+                { length: ROWS },
+                () => Array(COLS).fill(0)
+            );
+
+            currentPlayer = HUMAN;
+            gameOver = false;
+            aiThinking = false;
+
+            statusElement.textContent =
+                "YOUR TURN - SELECT A COLUMN";
+
+            messageElement.textContent =
+                "CONNECT FOUR TOKENS TO WIN.";
+
+            updateScores();
+            renderBoard();
+
+        }
+
+
+        // CREATE BOARD
+
+        function renderBoard() {
+
+            boardElement.innerHTML = "";
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    const cell =
+                        document.createElement("button");
+
+                    cell.type = "button";
+                    cell.className = "cell";
+
+                    if (board[r][c] === HUMAN) {
+                        cell.classList.add("red");
+                    }
+
+                    if (board[r][c] === AI) {
+                        cell.classList.add("yellow");
+                    }
+
+                    cell.setAttribute(
+                        "aria-label",
+                        `Row ${r + 1}, column ${c + 1}`
+                    );
+
+                    cell.disabled =
+                        gameOver ||
+                        aiThinking ||
+                        board[0][c] !== 0 ||
+                        currentPlayer !== HUMAN;
+
+                    cell.addEventListener("click", () => {
+                        humanMove(c);
+                    });
+
+                    boardElement.appendChild(cell);
+
+                }
+
+            }
+
+        }
+
+
+        // AVAILABLE COLUMNS
+
+        function getValidMoves(position) {
+
+            return position[0]
+                .map((value, index) => value === 0 ? index : -1)
+                .filter(index => index !== -1);
+
+        }
+
+
+        // DROP TOKEN
+
+        function dropPiece(position, col, player) {
+
+            for (let r = ROWS - 1; r >= 0; r--) {
+
+                if (position[r][col] === 0) {
+
+                    position[r][col] = player;
+
+                    return r;
+
+                }
+
+            }
+
+            return -1;
+
+        }
+
+
+        // HUMAN MOVE
+
+        function humanMove(col) {
+
+            if (
+                gameOver ||
+                aiThinking ||
+                currentPlayer !== HUMAN
+            ) return;
+
+            if (board[0][col] !== 0) return;
+
+            const row = dropPiece(board, col, HUMAN);
+
+            if (row === -1) return;
+
+            renderBoard();
+
+            if (checkWinner(board, HUMAN)) {
+
+                finishGame(HUMAN, row, col);
+
+                return;
+
+            }
+
+            if (getValidMoves(board).length === 0) {
+
+                finishDraw();
+
+                return;
+
+            }
+
+            currentPlayer = AI;
+
+            aiThinking = true;
+
+            statusElement.innerHTML =
+                '<span class="thinking">ALIEN IS ANALYZING YOUR MOVE...</span>';
+
+            renderBoard();
+
+            // Short delay for visual effect
+
+            setTimeout(() => {
+
+                aiMove();
+
+            }, 500);
+
+        }
+
+
+        // AI MOVE
+
+        function aiMove() {
+
+            if (gameOver) return;
+
+            const level = difficultyElement.value;
+
+            const validMoves = getValidMoves(board);
+
+            let selectedColumn;
+
+            if (level === "easy") {
+
+                // Random legal move
+
+                selectedColumn =
+                    validMoves[
+                        Math.floor(Math.random() * validMoves.length)
+                    ];
+
+            }
+
+            else {
+
+                const depth =
+                    level === "medium" ? 4 : 6;
+
+                const result = minimax(
+                    board,
+                    depth,
+                    -Infinity,
+                    Infinity,
+                    true
+                );
+
+                selectedColumn =
+                    result.column;
+
+                // Fallback
+
+                if (
+                    selectedColumn === null ||
+                    !validMoves.includes(selectedColumn)
+                ) {
+
+                    selectedColumn =
+                        validMoves[
+                            Math.floor(Math.random() * validMoves.length)
+                        ];
+
+                }
+
+            }
+
+            const row = dropPiece(
+                board,
+                selectedColumn,
+                AI
+            );
+
+            aiThinking = false;
+
+            if (checkWinner(board, AI)) {
+
+                renderBoard();
+
+                finishGame(AI, row, selectedColumn);
+
+                return;
+
+            }
+
+            if (getValidMoves(board).length === 0) {
+
+                renderBoard();
+
+                finishDraw();
+
+                return;
+
+            }
+
+            currentPlayer = HUMAN;
+
+            statusElement.textContent =
+                "YOUR TURN - SELECT A COLUMN";
+
+            renderBoard();
+
+            updateScores();
+
+        }
+
+
+        // MINIMAX WITH ALPHA-BETA PRUNING
+
+        function minimax(
+            position,
+            depth,
+            alpha,
+            beta,
+            maximizingPlayer
+        ) {
+
+            const validMoves =
+                getValidMoves(position);
+
+            const aiWon =
+                checkWinner(position, AI);
+
+            const humanWon =
+                checkWinner(position, HUMAN);
+
+            if (aiWon) {
+                return {
+                    score: 100000 + depth,
+                    column: null
+                };
+            }
+
+            if (humanWon) {
+                return {
+                    score: -100000 - depth,
+                    column: null
+                };
+            }
+
+            if (
+                depth === 0 ||
+                validMoves.length === 0
+            ) {
+
+                return {
+                    score: evaluateBoard(position),
+                    column: null
+                };
+
+            }
+
+            // Prefer central columns
+
+            const orderedMoves =
+                validMoves.sort(
+                    (a, b) =>
+                        Math.abs(3 - a) - Math.abs(3 - b)
+                );
+
+            if (maximizingPlayer) {
+
+                let bestScore = -Infinity;
+                let bestColumn = orderedMoves[0];
+
+                for (const col of orderedMoves) {
+
+                    const tempBoard =
+                        position.map(row => [...row]);
+
+                    dropPiece(tempBoard, col, AI);
+
+                    const result = minimax(
+                        tempBoard,
+                        depth - 1,
+                        alpha,
+                        beta,
+                        false
+                    );
+
+                    if (result.score > bestScore) {
+
+                        bestScore = result.score;
+                        bestColumn = col;
+
+                    }
+
+                    alpha = Math.max(alpha, bestScore);
+
+                    if (alpha >= beta) break;
+
+                }
+
+                return {
+                    score: bestScore,
+                    column: bestColumn
+                };
+
+            }
+
+            else {
+
+                let bestScore = Infinity;
+                let bestColumn = orderedMoves[0];
+
+                for (const col of orderedMoves) {
+
+                    const tempBoard =
+                        position.map(row => [...row]);
+
+                    dropPiece(tempBoard, col, HUMAN);
+
+                    const result = minimax(
+                        tempBoard,
+                        depth - 1,
+                        alpha,
+                        beta,
+                        true
+                    );
+
+                    if (result.score < bestScore) {
+
+                        bestScore = result.score;
+                        bestColumn = col;
+
+                    }
+
+                    beta = Math.min(beta, bestScore);
+
+                    if (alpha >= beta) break;
+
+                }
+
+                return {
+                    score: bestScore,
+                    column: bestColumn
+                };
+
+            }
+
+        }
+
+
+        // BOARD EVALUATION
+
+        function evaluateBoard(position) {
+
+            let score = 0;
+
+            // Prefer center column
+
+            for (let r = 0; r < ROWS; r++) {
+
+                if (position[r][3] === AI) score += 6;
+
+                if (position[r][3] === HUMAN) score -= 6;
+
+            }
+
+            // Evaluate horizontal, vertical and diagonal windows
+
+            const directions = [
+                [0, 1],
+                [1, 0],
+                [1, 1],
+                [1, -1]
+            ];
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    for (const [dr, dc] of directions) {
+
+                        const cells = [];
+
+                        for (let i = 0; i < 4; i++) {
+
+                            const nr = r + dr * i;
+                            const nc = c + dc * i;
+
+                            if (
+                                nr < 0 || nr >= ROWS ||
+                                nc < 0 || nc >= COLS
+                            ) break;
+
+                            cells.push(position[nr][nc]);
+
+                        }
+
+                        if (cells.length !== 4) continue;
+
+                        const alienCount =
+                            cells.filter(x => x === AI).length;
+
+                        const humanCount =
+                            cells.filter(x => x === HUMAN).length;
+
+                        const emptyCount =
+                            cells.filter(x => x === 0).length;
+
+                        if (humanCount === 0) {
+
+                            if (alienCount === 4) score += 100000;
+
+                            else if (alienCount === 3 && emptyCount === 1)
+                                score += 120;
+
+                            else if (alienCount === 2 && emptyCount === 2)
+                                score += 15;
+
+                        }
+
+                        if (alienCount === 0) {
+
+                            if (humanCount === 4) score -= 100000;
+
+                            else if (humanCount === 3 && emptyCount === 1)
+                                score -= 150;
+
+                            else if (humanCount === 2 && emptyCount === 2)
+                                score -= 15;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            return score;
+
+        }
+
+
+        // WIN DETECTION
+
+        function checkWinner(position, player) {
+
+            const directions = [
+                [0, 1],
+                [1, 0],
+                [1, 1],
+                [1, -1]
+            ];
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    if (position[r][c] !== player) continue;
+
+                    for (const [dr, dc] of directions) {
+
+                        let count = 0;
+
+                        for (let i = 0; i < 4; i++) {
+
+                            const nr = r + dr * i;
+                            const nc = c + dc * i;
+
+                            if (
+                                nr >= 0 && nr < ROWS &&
+                                nc >= 0 && nc < COLS &&
+                                position[nr][nc] === player
+                            ) {
+
+                                count++;
+
+                            }
+
+                        }
+
+                        if (count === 4) return true;
+
+                    }
+
+                }
+
+            }
+
+            return false;
+
+        }
+
+
+        // HIGHLIGHT WINNING TOKENS
+
+        function highlightWinner(player) {
+
+            const directions = [
+                [0, 1],
+                [1, 0],
+                [1, 1],
+                [1, -1]
+            ];
+
+            const cells = boardElement.children;
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    if (board[r][c] !== player) continue;
+
+                    for (const [dr, dc] of directions) {
+
+                        const positions = [];
+
+                        for (let i = 0; i < 4; i++) {
+
+                            const nr = r + dr * i;
+                            const nc = c + dc * i;
+
+                            if (
+                                nr >= 0 && nr < ROWS &&
+                                nc >= 0 && nc < COLS &&
+                                board[nr][nc] === player
+                            ) {
+
+                                positions.push(nr * COLS + nc);
+
+                            }
+
+                        }
+
+                        if (positions.length === 4) {
+
+                            positions.forEach(index => {
+                                cells[index].classList.add("winner");
+                            });
+
+                            return;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+
+        // FINISH GAME
+
+        function finishGame(winner, row, col) {
+
+            gameOver = true;
+            aiThinking = false;
+
+            if (winner === HUMAN) {
+
+                humanScore++;
+
+                statusElement.textContent =
+                    "VICTORY! YOU DEFEATED THE ALIEN.";
+
+                messageElement.textContent =
+                    "HUMAN INTELLIGENCE PREVAILS.";
+
+            }
+
+            else {
+
+                alienScore++;
+
+                statusElement.textContent =
+                    "DEFEAT! THE ALIEN HAS WON.";
+
+                messageElement.textContent =
+                    "THE ALIEN OUTSMARTED YOU. TRY AGAIN.";
+
+            }
+
+            highlightWinner(winner);
+
+            updateScores();
+
+            renderBoardAfterGame();
+
+        }
+
+
+        function finishDraw() {
+
+            gameOver = true;
+            aiThinking = false;
+
+            statusElement.textContent = "MISSION DRAW.";
+
+            messageElement.textContent =
+                "NEITHER SIDE COULD SECURE VICTORY.";
+
+            updateScores();
+
+            renderBoardAfterGame();
+
+        }
+
+
+        // UPDATE BOARD WITHOUT DISABLING WINNER DISPLAY
+
+        function renderBoardAfterGame() {
+
+            const cells = boardElement.children;
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    cells[r * COLS + c].disabled = true;
+
+                }
+
+            }
+
+        }
+
+
+        // SCOREBOARD
+
+        function updateScores() {
+
+            document.getElementById("humanScore")
+                .textContent = humanScore;
+
+            document.getElementById("alienScore")
+                .textContent = alienScore;
+
+            document.getElementById("humanCard")
+                .classList.toggle(
+                    "active",
+                    currentPlayer === HUMAN && !gameOver
+                );
+
+            document.getElementById("alienCard")
+                .classList.toggle(
+                    "active",
+                    currentPlayer === AI && !gameOver
+                );
+
+        }
+
+
+        // RESET SCORE
+
+        function resetScores() {
+
+            humanScore = 0;
+            alienScore = 0;
+
+            newGame();
+
+        }
+
+
+        // CHANGE DIFFICULTY
+
+        difficultyElement.addEventListener("change", () => {
+
+            messageElement.textContent =
+                "AI DIFFICULTY UPDATED.";
+
+        });
+
+
+        // START GAME
+
+        newGame();
+
+    </script>
+
+
+    <!-- EXISTING SPACE EFFECTS -->
+
+    <script src="{{ url_for('static', filename='js/space-effects.js') }}"
+            defer>
+    </script>
+
+</body>
+
+</html>

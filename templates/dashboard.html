@@ -208,43 +208,101 @@
                 </div>
 
 
-                <!-- CONNECT 4 -->
+                
+            <!-- MISSION 01: CLASSIC CONNECT 4 -->
 
-                <div class="dash-game-card">
+            <div class="dash-game-card">
 
-                    <div class="dash-game-symbol">
-                        <img src="{{ url_for('static', filename='images/Logo.png') }}"
-                             alt="Connect 4">
-                    </div>
+                <div class="dash-game-symbol">
+                    <img src="{{ url_for('static', filename='images/Logo.png') }}"
+                        alt="Connect 4">
+                </div>
 
-                    <div class="dash-game-info">
+                <div class="dash-game-info">
 
-                        <span class="dash-game-category">
-                            STRATEGY COMBAT // ACTIVE
-                        </span>
+                    <span class="dash-game-category">
+                        CLASSIC COMBAT // AVAILABLE
+                    </span>
 
-                        <h3>
-                            CONNECT 4
-                        </h3>
+                    <h3>CONNECT 4</h3>
 
-                        <p>
-                            Enter the battlefield. Challenge your
-                            opponent in a tactical game of intelligence,
-                            planning and precision.
-                        </p>
+                    <p>
+                        Challenge another player locally in a
+                        tactical battle of strategy and precision.
+                    </p>
 
-                        <a href="{{ url_for('game') }}"
-                           class="dash-play-btn">
-
-                            START MISSION
-
-                            <span>→</span>
-
-                        </a>
-
-                    </div>
+                    <a href="{{ url_for('game') }}" class="dash-play-btn">
+                        START CLASSIC GAME <span>→</span>
+                    </a>
 
                 </div>
+
+            </div>
+
+
+            <!-- MISSION 02: OTHER PILOT -->
+
+            <div class="dash-game-card">
+
+                <div class="dash-game-symbol">
+                    <img src="static/images/Firefly.png" alt="◈">
+                    <!-- <span style="font-size:45px;color:#50c8ff;">◈</span> -->
+                </div>
+
+                <div class="dash-game-info">
+
+                    <span class="dash-game-category">
+                        MULTIPLAYER COMBAT // ONLINE
+                    </span>
+
+                    <h3>OTHER PILOT</h3>
+
+                    <p>
+                        Connect with another registered pilot.
+                        Create a battle room or join an existing mission.
+                    </p>
+
+                    <a href="{{ url_for('multiplayer') }}"
+                    class="dash-play-btn">
+                        FIND A PILOT <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 03: ALIEN AI -->
+
+            <div class="dash-game-card">
+
+                <div class="dash-game-symbol">
+                    <img src="static/images/Alien.png" alt="◈">
+                    <!-- <span style="font-size:45px;color:#a78bfa;">✧</span> -->
+                </div>
+
+                <div class="dash-game-info">
+
+                    <span class="dash-game-category">
+                        ARTIFICIAL INTELLIGENCE // ACTIVE
+                    </span>
+
+                    <h3>ALIEN INVASION</h3>
+
+                    <p>
+                        Challenge an intelligent alien opponent.
+                        Test your strategy against three AI difficulty levels.
+                    </p>
+
+                    <a href="{{ url_for('alien_game') }}"
+                    class="dash-play-btn">
+                        CHALLENGE ALIEN <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
 
 
                 <!-- UPCOMING MISSIONS -->

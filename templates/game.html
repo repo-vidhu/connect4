@@ -1,81 +1,1089 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Connect 4 | Battlefield</title>
+    <title>Connect Four | Fighter Squadron</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/Logo.png') }}">
+
+    <style>
+
+        /* =========================================
+           CONNECT FOUR - FIGHTER SQUADRON
+        ========================================= */
+
+        :root {
+            --cyan: #53d8ff;
+            --green: #70f0b2;
+            --red: #ff657a;
+            --yellow: #ffd45c;
+            --text: #eaf5ff;
+            --muted: #9bb0c5;
+            --line: #28445f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .connect-container {
+            width: min(1000px, 95%);
+            margin: auto;
+            padding: 30px 0 55px;
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            color: var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            color: #8cb7d9;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .back-btn:hover {
+            color: white;
+        }
+
+
+        /* =========================================
+           TITLE
+        ========================================= */
+
+        .game-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .game-title h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(28px, 5vw, 46px);
+            letter-spacing: 3px;
+            margin: 15px 0;
+            color: #f0f7ff;
+        }
+
+        .game-title h1 span {
+            color: var(--cyan);
+        }
+
+        .game-title p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           SCOREBOARD
+        ========================================= */
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            max-width: 550px;
+            margin: 0 auto 28px;
+        }
+
+        .score-card {
+            padding: 20px;
+            text-align: center;
+            background: rgba(16, 31, 50, .92);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            transition: .25s;
+        }
+
+        .score-card.active {
+            border-color: var(--cyan);
+            box-shadow: 0 0 18px #53d8ff33;
+            transform: translateY(-3px);
+        }
+
+        .player-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .red-text {
+            color: var(--red);
+        }
+
+        .yellow-text {
+            color: var(--yellow);
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .player-token {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+        }
+
+
+        /* =========================================
+           GAME STATUS
+        ========================================= */
+
+        .game-status {
+            min-height: 28px;
+            text-align: center;
+            margin-bottom: 22px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--cyan);
+        }
+
+        .game-status.victory {
+            color: var(--green);
+            animation: statusPulse 1s infinite alternate;
+        }
+
+        .game-status.draw {
+            color: var(--yellow);
+        }
+
+        @keyframes statusPulse {
+
+            from {
+                text-shadow: 0 0 5px #70f0b2;
+            }
+
+            to {
+                text-shadow: 0 0 18px #70f0b2;
+            }
+
+        }
+
+
+        /* =========================================
+           BOARD
+        ========================================= */
+
+        .board-section {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .board-wrapper {
+            width: min(100%, 570px);
+            padding: 13px;
+            border-radius: 17px;
+
+            background: linear-gradient(
+                145deg,
+                #1764a2,
+                #07305c
+            );
+
+            border: 2px solid #3679b1;
+
+            box-shadow:
+                0 15px 45px #0009,
+                inset 0 0 20px #001b37;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .cell {
+            width: 100%;
+            aspect-ratio: 1;
+            min-width: 0;
+
+            padding: 0;
+
+            border-radius: 50%;
+
+            background: #071525;
+
+            border: 2px solid #32628c;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+            box-shadow: inset 0 4px 10px #0009;
+        }
+
+        .cell:not(:disabled):hover {
+            background: #183550;
+            border-color: var(--cyan);
+            box-shadow: 0 0 12px #53d8ff66;
+        }
+
+        .cell.red {
+
+            background: radial-gradient(
+                circle at 35% 30%,
+                #ffb0b7,
+                #ff4d59 55%,
+                #a51f3a
+            );
+
+            border-color: #ff9aa7;
+
+            box-shadow: 0 0 12px #ff657a66;
+
+        }
+
+        .cell.yellow {
+
+            background: radial-gradient(
+                circle at 35% 30%,
+                #fff0a6,
+                #ffd34f 55%,
+                #b27a13
+            );
+
+            border-color: #ffeb9c;
+
+            box-shadow: 0 0 12px #ffd45c66;
+
+        }
+
+        .cell.winner {
+            animation: winnerPulse .6s infinite alternate;
+            outline: 3px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        @keyframes winnerPulse {
+
+            from {
+                filter: brightness(1);
+            }
+
+            to {
+                filter: brightness(1.9);
+            }
+
+        }
+
+        .cell:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+
+        /* =========================================
+           CONTROLS
+        ========================================= */
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 27px;
+        }
+
+        .control-btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+        }
+
+        .new-game {
+            background: linear-gradient(135deg, #53d8ff, #168fe0);
+            color: #04111d;
+        }
+
+        .reset {
+            background: #263d56;
+            border-color: #42617d;
+            color: white;
+        }
+
+
+        /* =========================================
+           INSTRUCTIONS
+        ========================================= */
+
+        .instructions {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media(max-width: 550px) {
+
+            .connect-container {
+                width: 96%;
+                padding: 20px 0 35px;
+            }
+
+            .game-header {
+                margin-bottom: 25px;
+            }
+
+            .game-title h1 {
+                font-size: 28px;
+            }
+
+            .board {
+                gap: 5px;
+            }
+
+            .board-wrapper {
+                padding: 8px;
+            }
+
+            .score-card {
+                padding: 14px 8px;
+            }
+
+            .score {
+                font-size: 26px;
+            }
+
+            .game-status {
+                font-size: 10px;
+            }
+
+            .control-btn {
+                padding: 12px 15px;
+                font-size: 9px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body class="dashboard-page">
 
-    <main class="dash-container">
 
-        <nav class="dash-navbar">
+    <!-- SPACE BACKGROUND -->
+
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <main class="connect-container">
+
+
+        <!-- HEADER -->
+
+        <header class="game-header">
+
+            <div class="brand">
+                FIGHTER SQUADRON // TACTICAL GAMES
+            </div>
 
             <a href="{{ url_for('dashboard') }}"
-               class="dash-brand">
-                CONNECT<span>4</span>
+               class="back-btn">
+
+                ← COMMAND CENTER
+
             </a>
 
-            <div class="dash-nav-right">
+        </header>
 
-                <span class="dash-user">
-                    {{ session.get('user_id') }}
-                </span>
 
-                <a href="{{ url_for('dashboard') }}"
-                   class="dash-logout">
-                    COMMAND CENTER
-                </a>
+        <!-- TITLE -->
 
-            </div>
+        <section class="game-title">
 
-        </nav>
+            <span class="eyebrow">
+                FIGHTER SQUADRON // OPERATION 01
+            </span>
 
-        <section class="dash-welcome">
-
-            <div>
-                <span class="dash-eyebrow">
-                    FIGHTER SQUADRON // BATTLEFIELD
-                </span>
-
-                <h1>
-                    CONNECT <span>4</span>
-                </h1>
-
-                <p>
-                    Welcome to the battlefield.
-                    Your next mission begins here.
-                </p>
-            </div>
-
-        </section>
-
-        <section class="dash-panel">
-
-            <h2>GAME INTERFACE</h2>
+            <h1>
+                CONNECT <span>FOUR</span>
+            </h1>
 
             <p>
-                Your Connect 4 game interface will go here.
+                Tactical Strategy Arena.
+                Two pilots. One battlefield. One winner.
             </p>
 
-            <a href="{{ url_for('dashboard') }}"
-               class="register-button">
-                RETURN TO COMMAND CENTER
-            </a>
+        </section>
+
+
+        <!-- SCOREBOARD -->
+
+        <section class="scoreboard">
+
+
+            <div class="score-card active" id="redCard">
+
+                <p class="player-name red-text">
+                    PLAYER 01
+                </p>
+
+                <p class="score red-text" id="redScore">
+                    0
+                </p>
+
+                <p class="player-token">
+                    RED SQUADRON
+                </p>
+
+            </div>
+
+
+            <div class="score-card" id="yellowCard">
+
+                <p class="player-name yellow-text">
+                    PLAYER 02
+                </p>
+
+                <p class="score yellow-text" id="yellowScore">
+                    0
+                </p>
+
+                <p class="player-token">
+                    YELLOW SQUADRON
+                </p>
+
+            </div>
+
 
         </section>
+
+
+        <!-- STATUS -->
+
+        <div class="game-status"
+             id="status"
+             aria-live="polite">
+
+            PLAYER 1 - YOUR TURN
+
+        </div>
+
+
+        <!-- BOARD -->
+
+        <section class="board-section">
+
+            <div class="board-wrapper">
+
+                <div class="board"
+                     id="board"
+                     aria-label="Connect Four game board">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls">
+
+            <button class="control-btn new-game"
+                    onclick="newGame()">
+
+                NEW MISSION
+
+            </button>
+
+            <button class="control-btn reset"
+                    onclick="resetScores()">
+
+                RESET SCORES
+
+            </button>
+
+        </div>
+
+
+        <!-- INSTRUCTIONS -->
+
+        <p class="instructions">
+
+            DROP FOUR TOKENS IN A ROW TO WIN.
+
+            <br>
+
+            HORIZONTAL // VERTICAL // DIAGONAL
+
+        </p>
+
 
     </main>
 
+
+    <!-- CONNECT FOUR GAME LOGIC -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =========================================
+           GAME CONFIGURATION
+        ========================================= */
+
+        const ROWS = 6;
+        const COLS = 7;
+
+        const RED = 1;
+        const YELLOW = 2;
+
+
+        /* =========================================
+           GAME VARIABLES
+        ========================================= */
+
+        let board = [];
+
+        let currentPlayer = RED;
+
+        let gameOver = false;
+
+        let scores = {
+            1: 0,
+            2: 0
+        };
+
+
+        /* =========================================
+           DOM ELEMENTS
+        ========================================= */
+
+        const boardElement =
+            document.getElementById("board");
+
+        const statusElement =
+            document.getElementById("status");
+
+
+        /* =========================================
+           INITIALIZE GAME
+        ========================================= */
+
+        function newGame() {
+
+            board = Array.from(
+                { length: ROWS },
+                () => Array(COLS).fill(0)
+            );
+
+            currentPlayer = RED;
+
+            gameOver = false;
+
+            statusElement.className = "game-status";
+
+            statusElement.textContent =
+                "PLAYER 1 - YOUR TURN";
+
+            updateScoreboard();
+
+            renderBoard();
+
+        }
+
+
+        /* =========================================
+           RENDER BOARD
+        ========================================= */
+
+        function renderBoard() {
+
+            boardElement.innerHTML = "";
+
+            for (let row = 0; row < ROWS; row++) {
+
+                for (let col = 0; col < COLS; col++) {
+
+                    const cell =
+                        document.createElement("button");
+
+                    cell.type = "button";
+
+                    cell.classList.add("cell");
+
+
+                    if (board[row][col] === RED) {
+
+                        cell.classList.add("red");
+
+                    }
+
+                    if (board[row][col] === YELLOW) {
+
+                        cell.classList.add("yellow");
+
+                    }
+
+
+                    cell.setAttribute(
+                        "aria-label",
+                        `Row ${row + 1}, column ${col + 1}`
+                    );
+
+
+                    cell.disabled =
+                        gameOver ||
+                        board[0][col] !== 0;
+
+
+                    cell.addEventListener("click", () => {
+
+                        dropToken(col);
+
+                    });
+
+
+                    boardElement.appendChild(cell);
+
+                }
+
+            }
+
+        }
+
+
+        /* =========================================
+           DROP TOKEN
+        ========================================= */
+
+        function dropToken(col) {
+
+            if (gameOver) return;
+
+
+            // Find the lowest empty position
+
+            let row = ROWS - 1;
+
+            while (
+                row >= 0 &&
+                board[row][col] !== 0
+            ) {
+
+                row--;
+
+            }
+
+
+            // Column is full
+
+            if (row < 0) return;
+
+
+            // Place token
+
+            board[row][col] = currentPlayer;
+
+
+            renderBoard();
+
+
+            // Check winner
+
+            if (checkWinner(row, col)) {
+
+                gameOver = true;
+
+                scores[currentPlayer]++;
+
+
+                statusElement.className =
+                    "game-status victory";
+
+
+                statusElement.textContent =
+                    currentPlayer === RED
+                        ? "VICTORY! PLAYER 1 WINS."
+                        : "VICTORY! PLAYER 2 WINS.";
+
+
+                highlightWinningTokens(row, col);
+
+                updateScoreboard();
+
+                renderBoard();
+
+                return;
+
+            }
+
+
+            // Check draw
+
+            if (
+                board.every(
+                    row => row.every(cell => cell !== 0)
+                )
+            ) {
+
+                gameOver = true;
+
+                statusElement.className =
+                    "game-status draw";
+
+                statusElement.textContent =
+                    "MISSION DRAW! NO WINNER.";
+
+                updateScoreboard();
+
+                renderBoard();
+
+                return;
+
+            }
+
+
+            // Switch player
+
+            currentPlayer =
+                currentPlayer === RED
+                    ? YELLOW
+                    : RED;
+
+
+            statusElement.className =
+                "game-status";
+
+
+            statusElement.textContent =
+                currentPlayer === RED
+                    ? "PLAYER 1 - YOUR TURN"
+                    : "PLAYER 2 - YOUR TURN";
+
+
+            updateScoreboard();
+
+            renderBoard();
+
+        }
+
+
+        /* =========================================
+           WIN DETECTION
+        ========================================= */
+
+        function checkWinner(row, col) {
+
+            const player = currentPlayer;
+
+            const directions = [
+
+                [0, 1],   // Horizontal
+
+                [1, 0],   // Vertical
+
+                [1, 1],   // Diagonal
+
+                [1, -1]   // Reverse diagonal
+
+            ];
+
+
+            for (const [dr, dc] of directions) {
+
+                let count = 1;
+
+
+                count += countDirection(
+                    row,
+                    col,
+                    dr,
+                    dc,
+                    player
+                );
+
+
+                count += countDirection(
+                    row,
+                    col,
+                    -dr,
+                    -dc,
+                    player
+                );
+
+
+                if (count >= 4) {
+
+                    return true;
+
+                }
+
+            }
+
+
+            return false;
+
+        }
+
+
+        /* =========================================
+           COUNT CONNECTED TOKENS
+        ========================================= */
+
+        function countDirection(
+            row,
+            col,
+            dr,
+            dc,
+            player
+        ) {
+
+            let count = 0;
+
+            let r = row + dr;
+
+            let c = col + dc;
+
+
+            while (
+
+                r >= 0 && r < ROWS &&
+
+                c >= 0 && c < COLS &&
+
+                board[r][c] === player
+
+            ) {
+
+                count++;
+
+                r += dr;
+
+                c += dc;
+
+            }
+
+
+            return count;
+
+        }
+
+
+        /* =========================================
+           HIGHLIGHT WINNING TOKENS
+        ========================================= */
+
+        function highlightWinningTokens(row, col) {
+
+            const cells = boardElement.children;
+
+            const player = currentPlayer;
+
+
+            const directions = [
+
+                [0, 1],
+
+                [1, 0],
+
+                [1, 1],
+
+                [1, -1]
+
+            ];
+
+
+            for (const [dr, dc] of directions) {
+
+                let positions = [[row, col]];
+
+
+                for (const sign of [1, -1]) {
+
+                    let r = row + dr * sign;
+
+                    let c = col + dc * sign;
+
+
+                    while (
+
+                        r >= 0 && r < ROWS &&
+
+                        c >= 0 && c < COLS &&
+
+                        board[r][c] === player
+
+                    ) {
+
+                        positions.push([r, c]);
+
+                        r += dr * sign;
+
+                        c += dc * sign;
+
+                    }
+
+                }
+
+
+                if (positions.length >= 4) {
+
+                    positions.forEach(([r, c]) => {
+
+                        cells[r * COLS + c]
+                            .classList.add("winner");
+
+                    });
+
+                    return;
+
+                }
+
+            }
+
+        }
+
+
+        /* =========================================
+           UPDATE SCOREBOARD
+        ========================================= */
+
+        function updateScoreboard() {
+
+            document.getElementById("redScore")
+                .textContent = scores[RED];
+
+
+            document.getElementById("yellowScore")
+                .textContent = scores[YELLOW];
+
+
+            document.getElementById("redCard")
+                .classList.toggle(
+                    "active",
+                    currentPlayer === RED && !gameOver
+                );
+
+
+            document.getElementById("yellowCard")
+                .classList.toggle(
+                    "active",
+                    currentPlayer === YELLOW && !gameOver
+                );
+
+        }
+
+
+        /* =========================================
+           RESET SCORES
+        ========================================= */
+
+        function resetScores() {
+
+            scores[RED] = 0;
+
+            scores[YELLOW] = 0;
+
+            newGame();
+
+        }
+
+
+        /* =========================================
+           START GAME
+        ========================================= */
+
+        newGame();
+
+    </script>
+
+
+    <!-- SPACE BACKGROUND EFFECTS -->
+
     <script src="{{ url_for('static', filename='js/space-effects.js') }}"
-            defer></script>
+            defer>
+    </script>
+
 
 </body>
+
 </html>

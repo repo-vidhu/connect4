@@ -8,6 +8,8 @@ from flask import (
     session
 )
 
+from flask import jsonify
+
 import sqlite3
 import os
 
@@ -412,6 +414,124 @@ def logout():
     session.clear()
 
     return redirect(url_for("login"))
+
+
+
+@app.route("/multiplayer")
+def multiplayer():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template("multiplayer.html")
+
+
+@app.route("/alien")
+def alien_game():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    return render_template("alien.html")
+
+
+
+
+@app.route("/save_alien_result", methods=["POST"])
+def save_alien_result():
+
+    if "user_id" not in session:
+        return jsonify({
+            "success": False,
+            "message": "Please login first."
+        }), 401
+
+    data = request.get_json(silent=True) or {}
+    result = data.get("result")
+
+    if result not in ["win", "loss", "draw"]:
+        return jsonify({
+            "success": False,
+            "message": "Invalid match result."
+        }), 400
+
+    user_id = session["user_id"]
+
+    # Scoring system
+    points = {
+        "win": 10,
+        "loss": 0,
+        "draw": 2
+    }
+
+    wins = 1 if result == "win" else 0
+
+    conn = sqlite3.connect(
+        "instance/connect4.db",
+        timeout=30
+    )
+
+    try:
+
+        cur = conn.cursor()
+
+        cur.execute("""
+            UPDATE users
+            SET
+                points = points + ?,
+                wins = wins + ?,
+                matches = matches + 1
+            WHERE id = ?
+        """, (
+            points[result],
+            wins,
+            user_id
+        ))
+
+        if cur.rowcount != 1:
+            conn.rollback()
+
+            return jsonify({
+                "success": False,
+                "message": "User account not found."
+            }), 404
+
+        conn.commit()
+
+        cur.execute("""
+            SELECT points, wins, matches
+            FROM users
+            WHERE id = ?
+        """, (user_id,))
+
+        user = cur.fetchone()
+
+        total_points, total_wins, total_matches = user
+
+        win_rate = round(
+            (total_wins / total_matches) * 100, 1
+        ) if total_matches else 0
+
+        return jsonify({
+            "success": True,
+            "message": "Match statistics updated.",
+            "points": total_points,
+            "wins": total_wins,
+            "matches": total_matches,
+            "win_rate": win_rate
+        })
+
+    except sqlite3.Error:
+        conn.rollback()
+
+        return jsonify({
+            "success": False,
+            "message": "Database update failed."
+        }), 500
+
+    finally:
+        conn.close()
+
 
 
 # ==========================================

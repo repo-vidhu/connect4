@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fighter Squadron | Multiplayer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/Logo.png') }}">
+
+    <style>
+
+        :root {
+            --cyan: #53d8ff;
+            --green: #70f0b2;
+            --red: #ff657a;
+            --yellow: #ffd45c;
+            --purple: #a78bfa;
+            --text: #eaf5ff;
+            --muted: #9bb0c5;
+            --line: #28445f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .multiplayer-container {
+            width: min(1120px, 94%);
+            margin: auto;
+            padding: 30px 0 55px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            color: #8cb7d9;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .back-btn:hover {
+            color: white;
+        }
+
+        /* TITLE */
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .page-title h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(25px, 5vw, 43px);
+            letter-spacing: 2px;
+            margin: 15px 0;
+        }
+
+        .page-title h1 span {
+            color: var(--cyan);
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: rgba(16, 31, 50, .92);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 15px 40px #0005;
+            backdrop-filter: blur(12px);
+        }
+
+        .panel h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin: 0 0 15px;
+        }
+
+        /* CONNECTION STATUS */
+
+        .statusline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: rgba(9, 23, 40, .9);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+        .indicator {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #8796a5;
+            flex-shrink: 0;
+        }
+
+        .indicator.online {
+            background: var(--green);
+            box-shadow: 0 0 12px var(--green);
+        }
+
+        .indicator.offline {
+            background: var(--red);
+            box-shadow: 0 0 12px var(--red);
+        }
+
+        /* LOBBY */
+
+        .lobby {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .lobby .panel {
+            min-height: 210px;
+        }
+
+        label {
+            display: block;
+            color: var(--muted);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            margin: 17px 0 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #091728;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 2px #53d8ff22;
+        }
+
+        /* BUTTONS */
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .primary {
+            background: linear-gradient(135deg, #53d8ff, #299bd2);
+            color: #04111d;
+        }
+
+        .primary:hover:not(:disabled) {
+            box-shadow: 0 0 20px #53d8ff55;
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: #263d56;
+            color: white;
+            border: 1px solid #42617d;
+        }
+
+        .secondary:hover:not(:disabled) {
+            background: #355574;
+        }
+
+        .danger {
+            background: #582638;
+            color: #ffe8ec;
+            border: 1px solid #914357;
+        }
+
+        .danger:hover {
+            background: #80344b;
+        }
+
+        .full {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        /* GAME LAYOUT */
+
+        .game-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 270px;
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .game-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-heading {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .game-heading h2 {
+            margin: 0;
+        }
+
+        .room-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: var(--cyan);
+            background: #0a263c;
+            border: 1px solid #24516c;
+            padding: 9px 12px;
+            border-radius: 7px;
+        }
+
+        .game-status {
+            min-height: 25px;
+            text-align: center;
+            color: var(--green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin: 12px 0 20px;
+        }
+
+        /* CONNECT FOUR BOARD */
+
+        .board-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .board {
+            width: min(100%, 550px);
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            padding: 14px;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #12518b, #07305c);
+            border: 2px solid #3679b1;
+            box-shadow:
+                inset 0 0 22px #001b37,
+                0 12px 35px #0008;
+        }
+
+        .cell {
+            width: 100%;
+            aspect-ratio: 1;
+            min-width: 0;
+            padding: 0;
+            border-radius: 50%;
+            border: 2px solid #32628c;
+            background: #06182b;
+            box-shadow: inset 0 4px 10px #0009;
+            transition: .2s;
+        }
+
+        .cell:not(:disabled):hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 12px #53d8ff66;
+        }
+
+        .cell.red {
+            background: radial-gradient(
+                circle at 35% 30%,
+                #ffb0b7,
+                var(--red) 55%,
+                #a51f3a
+            );
+            border-color: #ff9aa7;
+            box-shadow: 0 0 12px #ff657a66;
+        }
+
+        .cell.yellow {
+            background: radial-gradient(
+                circle at 35% 30%,
+                #fff0a6,
+                var(--yellow) 55%,
+                #b27a13
+            );
+            border-color: #ffeb9c;
+            box-shadow: 0 0 12px #ffd45c66;
+        }
+
+        .cell.winning {
+            outline: 3px solid var(--green);
+            outline-offset: 2px;
+            animation: winnerPulse .7s infinite alternate;
+        }
+
+        @keyframes winnerPulse {
+            from {
+                filter: brightness(1);
+            }
+
+            to {
+                filter: brightness(1.8);
+            }
+        }
+
+        .cell:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        /* LEGEND */
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .dot.red {
+            background: var(--red);
+        }
+
+        .dot.yellow {
+            background: var(--yellow);
+        }
+
+        /* PLAYER SIDEBAR */
+
+        .player-card {
+            padding: 15px;
+            background: #091728;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .player-card small {
+            display: block;
+            color: var(--muted);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            margin-bottom: 9px;
+        }
+
+        .player-card strong {
+            display: block;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .host-color {
+            color: var(--red);
+        }
+
+        .guest-color {
+            color: var(--yellow);
+        }
+
+        .side-actions {
+            display: grid;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .side-actions button {
+            width: 100%;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            font-size: 11px;
+            line-height: 1.7;
+            color: var(--muted);
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            color: var(--red);
+        }
+
+        .success {
+            color: var(--green);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .thinking {
+            color: var(--cyan);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .35;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .game-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .lobby {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 520px) {
+
+            .multiplayer-container {
+                width: 96%;
+                padding-top: 20px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .board {
+                gap: 5px;
+                padding: 8px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .game-heading h2 {
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SPACE BACKGROUND -->
+
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <main class="multiplayer-container">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                FIGHTER SQUADRON // MULTIPLAYER NETWORK
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                ← COMMAND CENTER
+            </a>
+
+        </header>
+
+
+        <!-- TITLE -->
+
+        <section class="page-title">
+
+            <span class="eyebrow">
+                FIGHTER SQUADRON // OPERATION 03
+            </span>
+
+            <h1>
+                MULTIPLAYER <span>COMBAT</span>
+            </h1>
+
+            <p class="sub">
+                Challenge another pilot. Create a private mission room
+                or join an existing mission using a room code.
+            </p>
+
+        </section>
+
+
+        <!-- CONNECTION STATUS -->
+
+        <div class="statusline">
+
+            <span class="indicator" id="connectionIndicator"></span>
+
+            <span id="connectionText">
+                Connecting to multiplayer server...
+            </span>
+
+        </div>
+
+
+        <!-- LOBBY -->
+
+        <section class="lobby" id="lobby">
+
+            <!-- CREATE ROOM -->
+
+            <div class="panel">
+
+                <h2>CREATE A MISSION ROOM</h2>
+
+                <p class="sub">
+                    Create a private room and share its unique
+                    access code with another registered pilot.
+                </p>
+
+                <button class="primary full"
+                        id="createRoomBtn"
+                        disabled>
+
+                    CREATE PRIVATE ROOM
+
+                </button>
+
+            </div>
+
+
+            <!-- JOIN ROOM -->
+
+            <div class="panel">
+
+                <h2>JOIN A MISSION ROOM</h2>
+
+                <p class="sub">
+                    Enter the mission room code provided by
+                    the host pilot.
+                </p>
+
+                <label for="roomCodeInput">
+                    MISSION ROOM CODE
+                </label>
+
+                <input
+                    id="roomCodeInput"
+                    maxlength="8"
+                    autocomplete="off"
+                    placeholder="ENTER ROOM CODE"
+                >
+
+                <button class="primary full"
+                        id="joinRoomBtn"
+                        disabled>
+
+                    JOIN MISSION
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <div class="message"
+             id="lobbyMessage"
+             role="status"
+             aria-live="polite">
+        </div>
+
+
+        <!-- GAME AREA -->
+
+        <section class="game-layout hidden" id="gameArea">
+
+            <!-- GAME BOARD -->
+
+            <main class="panel game-panel">
+
+                <div class="game-heading">
+
+                    <h2>
+                        CONNECT FOUR // LIVE MATCH
+                    </h2>
+
+                    <span class="room-tag" id="roomTag">
+                        ROOM ------
+                    </span>
+
+                </div>
+
+
+                <p class="game-status"
+                   id="gameStatus"
+                   aria-live="polite">
+
+                    WAITING FOR ANOTHER PILOT...
+
+                </p>
+
+
+                <div class="board-wrapper">
+
+                    <div class="board"
+                         id="board"
+                         aria-label="Connect Four game board">
+
+                    </div>
+
+                </div>
+
+
+                <div class="legend">
+
+                    <span>
+                        <i class="dot red"></i>
+                        HOST PILOT
+                    </span>
+
+                    <span>
+                        <i class="dot yellow"></i>
+                        GUEST PILOT
+                    </span>
+
+                </div>
+
+            </main>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="panel">
+
+                <h2>
+                    MISSION ROSTER
+                </h2>
+
+
+                <div class="player-card">
+
+                    <small class="host-color">
+                        HOST PILOT // RED
+                    </small>
+
+                    <strong id="hostName">
+                        Waiting...
+                    </strong>
+
+                </div>
+
+
+                <div class="player-card">
+
+                    <small class="guest-color">
+                        GUEST PILOT // YELLOW
+                    </small>
+
+                    <strong id="guestName">
+                        Waiting for pilot...
+                    </strong>
+
+                </div>
+
+
+                <div class="side-actions">
+
+                    <button class="secondary"
+                            id="copyCodeBtn">
+
+                        COPY ROOM CODE
+
+                    </button>
+
+                    <button class="secondary"
+                            id="newMatchBtn"
+                            disabled>
+
+                        REQUEST REMATCH
+
+                    </button>
+
+                    <button class="danger"
+                            id="leaveRoomBtn">
+
+                        LEAVE ROOM
+
+                    </button>
+
+                </div>
+
+
+                <p class="message"
+                   id="gameMessage"
+                   aria-live="polite">
+
+                    The match begins when both pilots have joined.
+
+                </p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- SOCKET.IO CLIENT -->
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+
+    <!-- MULTIPLAYER GAME LOGIC -->
+
+    <script>
+
+        "use strict";
+
+
+        /* =========================================
+           GAME CONFIGURATION
+        ========================================= */
+
+        const ROWS = 6;
+        const COLS = 7;
+
+        const EMPTY = 0;
+        const RED = 1;
+        const YELLOW = 2;
+
+
+        /* =========================================
+           SOCKET CONNECTION
+        ========================================= */
+
+        const socket =
+            typeof io !== "undefined" ? io() : null;
+
+
+        /* =========================================
+           GAME VARIABLES
+        ========================================= */
+
+        let roomCode = null;
+
+        let myPiece = null;
+
+        let boardState = emptyBoard();
+
+        let currentTurn = RED;
+
+        let gameFinished = false;
+
+        let connected = false;
+
+        let opponentConnected = false;
+
+        let winningCells = [];
+
+
+        /* =========================================
+           DOM ELEMENTS
+        ========================================= */
+
+        const $ = id =>
+            document.getElementById(id);
+
+
+        /* =========================================
+           EMPTY BOARD
+        ========================================= */
+
+        function emptyBoard() {
+
+            return Array.from(
+                { length: ROWS },
+                () => Array(COLS).fill(EMPTY)
+            );
+
+        }
+
+
+        /* =========================================
+           CONNECTION STATUS
+        ========================================= */
+
+        function setConnection(isOnline, text) {
+
+            connected = isOnline;
+
+            $("connectionIndicator").className =
+                "indicator " +
+                (isOnline ? "online" : "offline");
+
+            $("connectionText").textContent = text;
+
+            $("createRoomBtn").disabled = !isOnline;
+
+            $("joinRoomBtn").disabled = !isOnline;
+
+        }
+
+
+        /* =========================================
+           MESSAGES
+        ========================================= */
+
+        function showLobbyMessage(message, type = "") {
+
+            $("lobbyMessage").className =
+                "message " + type;
+
+            $("lobbyMessage").textContent = message;
+
+        }
+
+
+        function showGameMessage(message, type = "") {
+
+            $("gameMessage").className =
+                "message " + type;
+
+            $("gameMessage").textContent = message;
+
+        }
+
+
+        /* =========================================
+           PAGE NAVIGATION
+        ========================================= */
+
+        function showGame() {
+
+            $("lobby").classList.add("hidden");
+
+            $("lobbyMessage").classList.add("hidden");
+
+            $("gameArea").classList.remove("hidden");
+
+        }
+
+
+        function showLobby() {
+
+            $("lobby").classList.remove("hidden");
+
+            $("lobbyMessage").classList.remove("hidden");
+
+            $("gameArea").classList.add("hidden");
+
+        }
+
+
+        /* =========================================
+           TURN VALIDATION
+        ========================================= */
+
+        function isMyTurn() {
+
+            return currentTurn === myPiece;
+
+        }
+
+
+        function updateTurnStatus() {
+
+            if (gameFinished) return;
+
+            if (!myPiece) {
+
+                $("gameStatus").textContent =
+                    "WAITING FOR ROOM ASSIGNMENT...";
+
+                return;
+
+            }
+
+            if (!opponentConnected) {
+
+                $("gameStatus").textContent =
+                    "WAITING FOR ANOTHER PILOT TO JOIN...";
+
+                return;
+
+            }
+
+            if (isMyTurn()) {
+
+                $("gameStatus").textContent =
+                    "YOUR TURN — SELECT A COLUMN.";
+
+            } else {
+
+                $("gameStatus").textContent =
+                    "OPPONENT'S TURN — STAND BY.";
+
+            }
+
+        }
+
+
+        /* =========================================
+           RENDER BOARD
+        ========================================= */
+
+        function renderBoard() {
+
+            const board = $("board");
+
+            board.innerHTML = "";
+
+            for (let r = 0; r < ROWS; r++) {
+
+                for (let c = 0; c < COLS; c++) {
+
+                    const cell =
+                        document.createElement("button");
+
+                    cell.type = "button";
+
+                    cell.className = "cell";
+
+                    cell.setAttribute(
+                        "aria-label",
+                        `Row ${r + 1}, column ${c + 1}`
+                    );
+
+
+                    if (boardState[r][c] === RED) {
+
+                        cell.classList.add("red");
+
+                    }
+
+                    if (boardState[r][c] === YELLOW) {
+
+                        cell.classList.add("yellow");
+
+                    }
+
+
+                    if (
+                        winningCells.some(
+                            position =>
+                                position.row === r &&
+                                position.col === c
+                        )
+                    ) {
+
+                        cell.classList.add("winning");
+
+                    }
+
+
+                    cell.disabled =
+                        !roomCode ||
+                        !myPiece ||
+                        gameFinished ||
+                        !opponentConnected ||
+                        !isMyTurn() ||
+                        boardState[0][c] !== EMPTY;
+
+
+                    cell.addEventListener("click", () => {
+
+                        playColumn(c);
+
+                    });
+
+
+                    board.appendChild(cell);
+
+                }
+
+            }
+
+        }
+
+
+        /* =========================================
+           PLAYER MOVE
+        ========================================= */
+
+        function playColumn(column) {
+
+            if (
+                !socket ||
+                !connected ||
+                !roomCode ||
+                gameFinished ||
+                !opponentConnected ||
+                !isMyTurn() ||
+                boardState[0][column] !== EMPTY
+            ) {
+
+                return;
+
+            }
+
+
+            // Server validates the move and
+            // broadcasts the updated board.
+
+            socket.emit("make_move", {
+
+                room_code: roomCode,
+
+                column: column
+
+            });
+
+        }
+
+
+        /* =========================================
+           APPLY GAME STATE
+        ========================================= */
+
+        function applyGameState(data) {
+
+            if (Array.isArray(data.board)) {
+
+                boardState = data.board;
+
+            }
+
+
+            if (data.current_turn !== undefined) {
+
+                currentTurn = data.current_turn;
+
+            }
+
+
+            winningCells =
+                Array.isArray(data.winning_cells)
+                    ? data.winning_cells
+                    : [];
+
+
+            if (data.winner || data.draw) {
+
+                gameFinished = true;
+
+                if (data.winner === myPiece) {
+
+                    $("gameStatus").textContent =
+                        "VICTORY! YOU WON THE MATCH.";
+
+                    showGameMessage(
+                        "MISSION SUCCESSFUL. HUMAN PILOT PREVAILS.",
+                        "success"
+                    );
+
+                }
+
+                else if (data.winner) {
+
+                    $("gameStatus").textContent =
+                        "MISSION FAILED. OPPONENT WON.";
+
+                    showGameMessage(
+                        "THE OPPONENT HAS WON THE MATCH.",
+                        "error"
+                    );
+
+                }
+
+                else {
+
+                    $("gameStatus").textContent =
+                        "MATCH DRAW.";
+
+                    showGameMessage(
+                        "NEITHER PILOT COULD SECURE VICTORY."
+                    );
+
+                }
+
+
+                $("newMatchBtn").disabled = false;
+
+            }
+
+            else {
+
+                gameFinished = false;
+
+                $("newMatchBtn").disabled = true;
+
+                updateTurnStatus();
+
+            }
+
+
+            renderBoard();
+
+        }
+
+
+        /* =========================================
+           ENTER ROOM
+        ========================================= */
+
+        function enterRoom(data, asHost) {
+
+            roomCode = data.room_code;
+
+            myPiece =
+                data.your_piece ||
+                (asHost ? RED : YELLOW);
+
+
+            currentTurn =
+                data.current_turn ?? RED;
+
+
+            boardState =
+                Array.isArray(data.board)
+                    ? data.board
+                    : emptyBoard();
+
+
+            gameFinished = false;
+
+            winningCells = [];
+
+
+            opponentConnected = asHost
+                ? false
+                : true;
+
+
+            $("roomTag").textContent =
+                "ROOM " + roomCode;
+
+
+            $("hostName").textContent =
+                data.host_name ||
+                (asHost ? "You" : "Host pilot");
+
+
+            $("guestName").textContent =
+                data.guest_name ||
+                (asHost ? "Waiting for pilot..." : "You");
+
+
+            if (!asHost) {
+
+                opponentConnected = true;
+
+            }
+
+
+            showGame();
+
+            updateTurnStatus();
+
+            renderBoard();
+
+
+            showGameMessage(
+
+                asHost
+                    ? "Room created. Share the code with another pilot."
+                    : "You successfully joined the mission room.",
+
+                "success"
+
+            );
+
+        }
+
+
+        /* =========================================
+           CLEAR ROOM
+        ========================================= */
+
+        function clearRoom() {
+
+            roomCode = null;
+
+            myPiece = null;
+
+            gameFinished = false;
+
+            opponentConnected = false;
+
+            boardState = emptyBoard();
+
+            currentTurn = RED;
+
+            winningCells = [];
+
+
+            $("hostName").textContent = "Waiting...";
+
+            $("guestName").textContent =
+                "Waiting for pilot...";
+
+            $("roomTag").textContent = "ROOM ------";
+
+            $("gameStatus").textContent =
+                "WAITING FOR ANOTHER PILOT...";
+
+            $("newMatchBtn").disabled = true;
+
+
+            showLobby();
+
+            renderBoard();
+
+        }
+
+
+        /* =========================================
+           SOCKET EVENTS
+        ========================================= */
+
+        if (socket) {
+
+
+            // CONNECTION
+
+            socket.on("connect", () => {
+
+                setConnection(
+                    true,
+                    "MULTIPLAYER SERVER CONNECTED."
+                );
+
+            });
+
+
+            // DISCONNECTION
+
+            socket.on("disconnect", () => {
+
+                setConnection(
+                    false,
+                    "CONNECTION LOST. RECONNECTING..."
+                );
+
+                if (roomCode) {
+
+                    gameFinished = true;
+
+                    $("gameStatus").textContent =
+                        "SERVER CONNECTION LOST.";
+
+                    renderBoard();
+
+                }
+
+            });
+
+
+            socket.on("connect_error", () => {
+
+                setConnection(
+                    false,
+                    "CANNOT CONNECT TO MULTIPLAYER SERVER."
+                );
+
+            });
+
+
+            // ROOM CREATED
+
+            socket.on("room_created", data => {
+
+                enterRoom(data, true);
+
+            });
+
+
+            // ROOM JOINED
+
+            socket.on("room_joined", data => {
+
+                enterRoom(data, false);
+
+            });
+
+
+            // PLAYER JOINED
+
+            socket.on("player_joined", data => {
+
+                opponentConnected = true;
+
+                $("guestName").textContent =
+                    data.guest_name || "Guest pilot";
+
+
+                updateTurnStatus();
+
+                renderBoard();
+
+
+                showGameMessage(
+                    "ANOTHER PILOT HAS JOINED. MATCH READY.",
+                    "success"
+                );
+
+            });
+
+
+            // GAME STATE
+
+            socket.on("game_state", data => {
+
+                applyGameState(data);
+
+            });
+
+
+            // INVALID MOVE
+
+            socket.on("invalid_move", data => {
+
+                showGameMessage(
+                    data.message || "INVALID MOVE.",
+                    "error"
+                );
+
+            });
+
+
+            // ROOM ERROR
+
+            socket.on("room_error", data => {
+
+                showLobbyMessage(
+                    data.message || "UNABLE TO ENTER ROOM.",
+                    "error"
+                );
+
+            });
+
+
+            // PLAYER LEFT
+
+            socket.on("player_left", data => {
+
+                opponentConnected = false;
+
+                gameFinished = true;
+
+                $("gameStatus").textContent =
+                    "OPPONENT DISCONNECTED.";
+
+                showGameMessage(
+                    data.message || "THE OTHER PILOT LEFT THE ROOM.",
+                    "error"
+                );
+
+                renderBoard();
+
+            });
+
+
+            // REMATCH
+
+            socket.on("rematch_started", data => {
+
+                boardState =
+                    data.board || emptyBoard();
+
+                currentTurn =
+                    data.current_turn ?? RED;
+
+                gameFinished = false;
+
+                winningCells = [];
+
+                $("newMatchBtn").disabled = true;
+
+
+                updateTurnStatus();
+
+                renderBoard();
+
+
+                showGameMessage(
+                    "REMATCH STARTED. GOOD LUCK, PILOT.",
+                    "success"
+                );
+
+            });
+
+
+            // GAME OVER
+
+            socket.on("game_over", data => {
+
+                gameFinished = true;
+
+                $("gameStatus").textContent =
+                    data.draw
+                        ? "MATCH DRAW."
+                        : (data.winner_name || "OPPONENT") +
+                          " WON THE MATCH.";
+
+                $("newMatchBtn").disabled = false;
+
+                renderBoard();
+
+            });
+
+
+        }
+
+        else {
+
+            setConnection(
+                false,
+                "SOCKET.IO CLIENT FAILED TO LOAD."
+            );
+
+        }
+
+
+        /* =========================================
+           CREATE ROOM
+        ========================================= */
+
+        $("createRoomBtn").addEventListener(
+            "click",
+            () => {
+
+                if (!socket || !connected) {
+
+                    return showLobbyMessage(
+                        "MULTIPLAYER SERVER IS NOT CONNECTED.",
+                        "error"
+                    );
+
+                }
+
+
+                showLobbyMessage(
+                    "CREATING SECURE MISSION ROOM..."
+                );
+
+
+                socket.emit("create_room", {});
+
+            }
+        );
+
+
+        /* =========================================
+           JOIN ROOM
+        ========================================= */
+
+        $("joinRoomBtn").addEventListener(
+            "click",
+            () => {
+
+                if (!socket || !connected) {
+
+                    return showLobbyMessage(
+                        "MULTIPLAYER SERVER IS NOT CONNECTED.",
+                        "error"
+                    );
+
+                }
+
+
+                const code =
+                    $("roomCodeInput")
+                    .value
+                    .trim()
+                    .toUpperCase();
+
+
+                if (!code) {
+
+                    return showLobbyMessage(
+                        "ENTER A ROOM CODE FIRST.",
+                        "error"
+                    );
+
+                }
+
+
+                showLobbyMessage(
+                    "REQUESTING ACCESS TO ROOM " + code + "..."
+                );
+
+
+                socket.emit("join_room", {
+
+                    room_code: code
+
+                });
+
+            }
+        );
+
+
+        /* =========================================
+           ROOM CODE INPUT
+        ========================================= */
+
+        $("roomCodeInput").addEventListener(
+            "input",
+            event => {
+
+                event.target.value =
+                    event.target.value
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9]/g, "");
+
+            }
+        );
+
+
+        /* =========================================
+           COPY ROOM CODE
+        ========================================= */
+
+        $("copyCodeBtn").addEventListener(
+            "click",
+            async () => {
+
+                if (!roomCode) return;
+
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        roomCode
+                    );
+
+                    showGameMessage(
+                        "ROOM CODE COPIED: " + roomCode,
+                        "success"
+                    );
+
+                }
+
+                catch (error) {
+
+                    showGameMessage(
+                        "YOUR ROOM CODE IS " +
+                        roomCode +
+                        ". COPY IT MANUALLY."
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           REQUEST REMATCH
+        ========================================= */
+
+        $("newMatchBtn").addEventListener(
+            "click",
+            () => {
+
+                if (socket && roomCode && gameFinished) {
+
+                    socket.emit("request_rematch", {
+
+                        room_code: roomCode
+
+                    });
+
+                    showGameMessage(
+                        "REMATCH REQUEST SENT."
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           LEAVE ROOM
+        ========================================= */
+
+        $("leaveRoomBtn").addEventListener(
+            "click",
+            () => {
+
+                if (socket && roomCode) {
+
+                    socket.emit("leave_room", {
+
+                        room_code: roomCode
+
+                    });
+
+                }
+
+                clearRoom();
+
+                showLobbyMessage(
+                    "YOU HAVE LEFT THE MISSION ROOM."
+                );
+
+            }
+        );
+
+
+        /* =========================================
+           INITIALIZE
+        ========================================= */
+
+        renderBoard();
+
+    </script>
+
+
+    <!-- SPACE EFFECTS -->
+
+    <script src="{{ url_for('static', filename='js/space-effects.js') }}"
+            defer>
+    </script>
+
+</body>
+
+</html>
