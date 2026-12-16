@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pilot Registration</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Website Logo -->
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/Logo.png') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <!-- =================================
+         FIGHTER SQUADRON HUD BACKGROUND
+    ================================== -->
+
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <!-- =================================
+         HEADER
+    ================================== -->
+
+    <header class="auth-header">
+
+        <div class="brand">
+
+            <img src="{{ url_for('static', filename='images/Logo.png') }}"
+                 alt="Connect 4 Logo">
+
+            <span>
+                CONNECT<span class="brand-highlight">4</span>
+            </span>
+
+        </div>
+
+    
+
+    </header>
+
+
+    <!-- =================================
+         REGISTRATION PANEL
+    ================================== -->
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- Card Header -->
+            <div class="auth-card-top">
+
+                <span class="eyebrow">
+                    RECRUITMENT TERMINAL
+                </span>
+
+                <span class="clearance-tag">
+                    NEW RECRUIT
+                </span>
+
+            </div>
+
+
+            <!-- Main Heading -->
+            <div class="auth-heading">
+
+                <h1>
+                    JOIN THE <span>SQUADRON</span>
+                </h1>
+
+                <p>
+                    Create your pilot credentials
+                </p>
+
+            </div>
+
+
+            <!-- Error Message -->
+            {% if error %}
+
+            <div class="error-message">
+                <span>⚠</span>
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Success Message -->
+            {% if success %}
+
+            <div class="success-message">
+                <span>✓</span>
+                {{ success }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- Registration Form -->
+            <form action="{{ url_for('signup') }}"
+                  method="POST"
+                  class="auth-form">
+
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username">
+                        PILOT IDENTIFICATION
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">◈</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose your callsign"
+                            minlength="3"
+                            maxlength="20"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        COMMUNICATION ADDRESS
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">
+                        SECURITY PASSWORD
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">▣</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a secure password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        CONFIRM SECURITY PASSWORD
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">▣</span>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Terms -->
+                <div class="terms-group">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I agree to the squadron's
+                        <a href="#">operational terms</a>
+                        and security protocols.
+                    </label>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="auth-submit">
+
+                    <span>REGISTER AS PILOT</span>
+
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Existing Account -->
+            <div class="auth-divider">
+
+                <span>ALREADY REGISTERED?</span>
+
+            </div>
+
+
+            <a href="{{ url_for('login') }}"
+               class="register-button">
+
+                RETURN TO LOGIN
+
+            </a>
+
+
+            <!-- Security Information -->
+            <div class="security-info">
+
+                <span class="security-icon">◈</span>
+
+                <div>
+
+                    <strong>SECURE REGISTRATION</strong>
+
+                    <small>
+                        Your credentials are protected by encrypted
+                        password storage.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="auth-footer">
+
+        <span class="footer-status">
+
+            <span class="live-dot"></span>
+
+            REGISTRATION SYSTEM ACTIVE
+
+        </span>
+        <br>
+        <span>
+            FIGHTER SQUADRON COMMAND NETWORK
+        </span>
+        
+
+        
+
+    </footer>
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    
+
+
+    <!-- =================================
+         FIGHTER SQUADRON JAVASCRIPT
+    ================================== -->
+
+    <script src="{{ url_for('static', filename='js/space-effects.js') }}"
+            defer>
+    </script>
+
+</body>
+</html>
+

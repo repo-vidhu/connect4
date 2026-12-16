@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect 4 | Command Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Existing Main Stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Logo -->
+    <link rel="icon"
+          href="{{ url_for('static', filename='images/Logo.png') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- BACKGROUND -->
+
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dash-container">
+
+        <!-- NAVIGATION -->
+
+        <nav class="dash-navbar">
+
+            <a href="{{ url_for('dashboard') }}" class="dash-brand">
+
+                <img src="{{ url_for('static', filename='images/Logo.png') }}"
+                     alt="Connect 4 Logo">
+
+                <span>
+                    CONNECT<span>4</span>
+                </span>
+
+            </a>
+
+
+            <div class="dash-nav-right">
+
+                <div class="dash-status">
+                    <span class="dash-live-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <div class="dash-user">
+                    <span class="dash-user-icon">◈</span>
+                    {{ username }}
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="dash-logout">
+                    LOGOUT ↗
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="dash-welcome">
+
+            <div>
+
+                <span class="dash-eyebrow">
+                    FIGHTER SQUADRON // COMMAND CENTER
+                </span>
+
+                <h1>
+                    WELCOME BACK,
+                    <span>{{ username }}</span>
+                </h1>
+
+                <p>
+                    Your squadron awaits. Review your performance
+                    and prepare for your next mission.
+                </p>
+
+            </div>
+
+            <div class="dash-rank">
+
+                <span class="dash-rank-label">
+                    PILOT IDENTIFICATION
+                </span>
+
+                <strong>
+                    #{{ user_id }}
+                </strong>
+
+                <span class="dash-rank-status">
+                    ACTIVE PILOT
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="dash-stats">
+
+            <div class="dash-stat-card">
+
+                <div class="dash-stat-top">
+                    <span>TOTAL POINTS</span>
+                    <span class="dash-stat-icon">✦</span>
+                </div>
+
+                <strong>{{ points }}</strong>
+
+                <small>Cumulative battle score</small>
+
+            </div>
+
+
+            <div class="dash-stat-card">
+
+                <div class="dash-stat-top">
+                    <span>VICTORIES</span>
+                    <span class="dash-stat-icon">♛</span>
+                </div>
+
+                <strong>{{ wins }}</strong>
+
+                <small>Successful missions</small>
+
+            </div>
+
+
+            <div class="dash-stat-card">
+
+                <div class="dash-stat-top">
+                    <span>MATCHES</span>
+                    <span class="dash-stat-icon">◎</span>
+                </div>
+
+                <strong>{{ matches }}</strong>
+
+                <small>Total battles played</small>
+
+            </div>
+
+
+            <div class="dash-stat-card">
+
+                <div class="dash-stat-top">
+                    <span>WIN RATE</span>
+                    <span class="dash-stat-icon">◈</span>
+                </div>
+
+                <strong>{{ win_rate }}%</strong>
+
+                <small>Overall battle efficiency</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+
+        <section class="dash-content">
+
+
+            <!-- LEFT: MISSION PANEL -->
+
+            <div class="dash-panel dash-mission-panel">
+
+                <div class="dash-panel-heading">
+
+                    <div>
+                        <span class="dash-section-label">
+                            OPERATION CENTER
+                        </span>
+
+                        <h2>
+                            AVAILABLE <span>MISSIONS</span>
+                        </h2>
+                    </div>
+
+                    <span class="dash-panel-number">
+                        01 // 03
+                    </span>
+
+                </div>
+
+
+                <!-- CONNECT 4 -->
+
+                <div class="dash-game-card">
+
+                    <div class="dash-game-symbol">
+                        <img src="{{ url_for('static', filename='images/Logo.png') }}"
+                             alt="Connect 4">
+                    </div>
+
+                    <div class="dash-game-info">
+
+                        <span class="dash-game-category">
+                            STRATEGY COMBAT // ACTIVE
+                        </span>
+
+                        <h3>
+                            CONNECT 4
+                        </h3>
+
+                        <p>
+                            Enter the battlefield. Challenge your
+                            opponent in a tactical game of intelligence,
+                            planning and precision.
+                        </p>
+
+                        <a href="{{ url_for('game') }}"
+                           class="dash-play-btn">
+
+                            START MISSION
+
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- UPCOMING MISSIONS -->
+
+                <div class="dash-upcoming">
+
+                    <div class="dash-upcoming-item">
+
+                        <span class="dash-upcoming-icon">◈</span>
+
+                        <div>
+                            <strong>PLAYER STATISTICS</strong>
+                            <small>Review your battle performance</small>
+                        </div>
+
+                        <span class="dash-coming">AVAILABLE</span>
+
+                    </div>
+
+
+                    <div class="dash-upcoming-item">
+
+                        <span class="dash-upcoming-icon">✦</span>
+
+                        <div>
+                            <strong>LEADERBOARD</strong>
+                            <small>Compare your squadron ranking</small>
+                        </div>
+
+                        <span class="dash-coming">COMING SOON</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: PERFORMANCE -->
+
+            <div class="dash-panel dash-performance">
+
+                <div class="dash-panel-heading">
+
+                    <div>
+                        <span class="dash-section-label">
+                            PILOT ANALYTICS
+                        </span>
+
+                        <h2>
+                            YOUR <span>PERFORMANCE</span>
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="dash-performance-list">
+
+                    <div class="dash-performance-item">
+                        <span>Pilot ID</span>
+                        <strong>#{{ user_id }}</strong>
+                    </div>
+
+                    <div class="dash-performance-item">
+                        <span>Battle Points</span>
+                        <strong>{{ points }}</strong>
+                    </div>
+
+                    <div class="dash-performance-item">
+                        <span>Total Matches</span>
+                        <strong>{{ matches }}</strong>
+                    </div>
+
+                    <div class="dash-performance-item">
+                        <span>Victories</span>
+                        <strong>{{ wins }}</strong>
+                    </div>
+
+                    <div class="dash-performance-item">
+                        <span>Win Rate</span>
+                        <strong>{{ win_rate }}%</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- WIN RATE PROGRESS -->
+
+                <div class="dash-progress-section">
+
+                    <div class="dash-progress-heading">
+
+                        <span>COMBAT EFFICIENCY</span>
+
+                        <strong>{{ win_rate }}%</strong>
+
+                    </div>
+
+                    <div class="dash-progress-track">
+
+<div class="dash-progress-fill"
+     style="width: {{ win_rate }}%;">
+</div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCOUNT STATUS -->
+
+                <div class="dash-account-status">
+
+                    <span class="dash-live-dot"></span>
+
+                    <div>
+                        <strong>ACCOUNT STATUS</strong>
+                        <small>YOUR PILOT ACCOUNT IS ACTIVE</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dash-footer">
+
+            <div>
+                <span class="dash-live-dot"></span>
+                COMMAND NETWORK OPERATIONAL
+            </div>
+
+            <p>
+                FIGHTER SQUADRON COMMAND NETWORK
+            </p>
+
+            <small>
+                STRATEGY // PRECISION // VICTORY
+            </small>
+
+        </footer>
+
+    </main>
+
+
+    <!-- EXISTING BACKGROUND JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/space-effects.js') }}"
+            defer>
+    </script>
+
+</body>
+</html>

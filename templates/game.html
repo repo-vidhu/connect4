@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect 4 | Battlefield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <main class="dash-container">
+
+        <nav class="dash-navbar">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="dash-brand">
+                CONNECT<span>4</span>
+            </a>
+
+            <div class="dash-nav-right">
+
+                <span class="dash-user">
+                    {{ session.get('user_id') }}
+                </span>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="dash-logout">
+                    COMMAND CENTER
+                </a>
+
+            </div>
+
+        </nav>
+
+        <section class="dash-welcome">
+
+            <div>
+                <span class="dash-eyebrow">
+                    FIGHTER SQUADRON // BATTLEFIELD
+                </span>
+
+                <h1>
+                    CONNECT <span>4</span>
+                </h1>
+
+                <p>
+                    Welcome to the battlefield.
+                    Your next mission begins here.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="dash-panel">
+
+            <h2>GAME INTERFACE</h2>
+
+            <p>
+                Your Connect 4 game interface will go here.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="register-button">
+                RETURN TO COMMAND CENTER
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/space-effects.js') }}"
+            defer></script>
+
+</body>
+</html>

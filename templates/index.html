@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect 4</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Website Logo / Favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/Logo.png') }}"
+    >
+</head>
+
+<body class="auth-page">
+
+    <!-- =================================
+         GALACTIC BACKGROUND
+    ================================== -->
+
+    <!-- Background stars, planets and nebula -->
+    <canvas id="spaceBackCanvas"></canvas>
+
+    <!-- Interactive mouse-following glow -->
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <!-- Foreground asteroids and comets -->
+    <canvas id="spaceFrontCanvas"></canvas>
+
+
+    <!-- =================================
+         TOP LEFT BRANDING
+    ================================== -->
+
+    <a href="/" class="auth-logo">
+        CONNECT<span>4</span>
+    </a>
+
+
+    <!-- =================================
+         LOGIN PANEL
+    ================================== -->
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- Logo -->
+            <div class="auth-symbol">
+                <img
+                    src="{{ url_for('static', filename='images/Logo.png') }}"
+                    alt="Connect 4 Logo"
+                >
+            </div>
+
+            <!-- Heading -->
+            <div class="eyebrow">
+                CONNECT4<br>
+                LOGIN
+            </div>
+
+            <h1>
+                WELCOME <span>PILOT</span>
+            </h1>
+
+            <p class="auth-description">
+                Authenticate yourself
+            </p>
+
+
+            <!-- Flask Login Error -->
+            {% if error %}
+                <div class="auth-error">
+                    <span>⚠</span>
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <!-- Login Form -->
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        PILOT USERNAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        ACCESS PASSWORD
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="auth-submit">
+                    INITIALIZE SESSION
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <!-- Registration -->
+            <div class="auth-divider">
+                <span>NEW PILOT?</span>
+            </div>
+
+            <a href="{{ url_for('signup') }}" class="register-button">
+                CREATE PILOT ACCOUNT
+            </a>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="auth-footer">
+
+            GALACTIC NETWORK SECURE CONNECTION
+
+            <span class="live-dot"></span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <!-- Galactic animation and mouse interaction -->
+    <script
+        src="{{ url_for('static', filename='js/space-effects.js') }}"
+        defer
+    ></script>
+
+</body>
+</html>

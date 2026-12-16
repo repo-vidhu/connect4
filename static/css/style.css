@@ -1,0 +1,1344 @@
+
+/* =========================================
+   CONNECT 4 - GALACTIC LOGIN PAGE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: scroll;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(27, 52, 112, 0.35), transparent 40%),
+        radial-gradient(ellipse at 85% 75%, rgba(74, 24, 112, 0.25), transparent 42%),
+        #020611;
+    font-family: 'Inter', sans-serif;
+    color: white;
+}
+
+/* BACKGROUND CANVAS: STARS, PLANETS, NEBULAE */
+
+#spaceBackCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* MOUSE GLOW */
+
+.mouse-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle,
+        rgba(25, 164, 211, 0.11) 0%,
+        rgba(38, 62, 197, 0.05) 35%,
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+}
+
+/* LOGIN PANEL */
+
+.auth-container {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 470px;
+    padding: 30px 20px;
+    margin: auto;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 3;
+    padding: 45px 38px;
+    text-align: center;
+    background: rgba(5, 13, 32, 0.86);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 20px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 0 35px rgba(0, 229, 255, 0.13),
+        0 0 90px rgba(0, 100, 255, 0.08),
+        inset 0 0 25px rgba(0, 229, 255, 0.035);
+}
+
+/* BRAND LOGO */
+
+.auth-logo {
+    position: fixed;
+    top: 30px;
+    left: 45px;
+    z-index: 6;
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.auth-logo span {
+    color: #a32323;
+}
+
+.auth-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.auth-symbol img {
+    display: block;
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.35));
+    transition: transform 0.3s ease;
+}
+
+.auth-symbol img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* HEADINGS */
+
+.auth-card .eyebrow {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 29px;
+    margin: 0 0 12px;
+}
+
+.auth-card h1 span {
+    color: #00e5ff;
+}
+
+.auth-description {
+    color: #9baac5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+.form-group {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: #aabbd5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(130, 160, 200, 0.25);
+    outline: none;
+    background: rgba(3, 10, 28, 0.85);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #60718e;
+}
+
+.form-group input:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+}
+
+/* LOGIN BUTTON */
+
+.auth-submit {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #00bcd4, #006eff);
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.auth-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.4);
+}
+
+.auth-submit span {
+    margin-left: 8px;
+    font-size: 17px;
+}
+
+/* REGISTER SECTION */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: #71819d;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(130, 160, 200, 0.2);
+}
+
+
+
+/* ERROR MESSAGE */
+
+.auth-error {
+    padding: 12px;
+    margin-bottom: 20px;
+    background: rgba(255, 60, 90, 0.1);
+    border: 1px solid rgba(255, 60, 90, 0.4);
+    border-radius: 8px;
+    color: #ff718b;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #71819d;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: #00ff9d;
+    box-shadow: 0 0 10px #00ff9d;
+    animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .auth-logo {
+        top: 20px;
+        left: 20px;
+        font-size: 18px;
+    }
+
+    .auth-container {
+        padding: 75px 18px 25px;
+    }
+
+    .auth-card {
+        padding: 35px 23px;
+    }
+
+    .auth-card h1 {
+        font-size: 24px;
+    }
+
+    .auth-footer {
+        font-size: 8px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .live-dot {
+        animation: none;
+    }
+
+    .mouse-glow {
+        display: none;
+    }
+}
+
+
+
+#spaceFrontCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+
+
+/* SIGNUP PAGE */
+
+.auth-header {
+    position: absolute;
+    top: 30px;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #e8eee5;
+}
+
+.brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand-highlight {
+    color: #9dbb65;
+}
+
+.clearance-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #c6a45b;
+    border: 1px solid rgba(198, 164, 91, 0.4);
+    padding: 7px 10px;
+}
+
+.auth-heading h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 2px;
+}
+
+.auth-heading h1 span {
+    color: #a6c66c;
+}
+
+.auth-heading p {
+    color: #a5afa0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auth-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #b8c3ad;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px 14px 42px;
+    background: rgba(15, 24, 17, 0.85);
+    border: 1px solid rgba(150, 180, 110, 0.25);
+    color: #edf3e7;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+.input-wrapper input:focus {
+    border-color: #a6c66c;
+    box-shadow: 0 0 12px rgba(166, 198, 108, 0.15);
+}
+
+.input-wrapper input::placeholder {
+    color: #687465;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9dbb65;
+}
+
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #9da99a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.terms-group input {
+    accent-color: #9dbb65;
+    margin-top: 3px;
+}
+
+.terms-group a {
+    color: #b2d47a;
+    text-decoration: none;
+}
+
+.auth-submit {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 19px;
+    border: none;
+    background: #9dbb65;
+    color: #10170e;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.auth-submit:hover {
+    background: #badb7b;
+    box-shadow: 0 0 20px rgba(157, 187, 101, 0.25);
+    transform: translateY(-2px);
+}
+
+.button-arrow {
+    font-size: 20px;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 23px 0 15px;
+    color: #75816f;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(150, 180, 110, 0.2);
+}
+
+.register-button {
+    display: block;
+    text-align: center;
+    padding: 13px;
+    border: 1px solid rgba(157, 187, 101, 0.4);
+    color: #b7d17f;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: 0.25s ease;
+}
+
+.register-button:hover {
+    background: rgba(135, 205, 4, 0.1);
+    border-color: #9ed52f;
+}
+
+.error-message,
+.success-message {
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.error-message {
+    color: #ff9b86;
+    background: rgba(150, 45, 30, 0.15);
+    border: 1px solid rgba(255, 100, 80, 0.3);
+}
+
+.success-message {
+    color: #b7d17f;
+    background: rgba(100, 150, 60, 0.12);
+    border: 1px solid rgba(157, 187, 101, 0.3);
+}
+
+.security-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(150, 180, 110, 0.15);
+}
+
+.security-info strong {
+    display: block;
+    color: #a6c66c;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.security-info small {
+    display: block;
+    margin-top: 5px;
+    color: #849080;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.security-icon {
+    color: #a6c66c;
+    font-size: 22px;
+}
+
+@media (max-width: 600px) {
+    .auth-header {
+        top: 18px;
+    }
+
+    .auth-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .flight-status {
+        font-size: 8px;
+    }
+}
+
+
+
+
+
+
+/* =====================================================
+   CONNECT 4 - FIGHTER SQUADRON DASHBOARD
+===================================================== */
+
+body.dashboard-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(27, 52, 112, 0.35),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(74, 24, 112, 0.25),
+            transparent 42%
+        ),
+        #020611;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+/* MAIN CONTAINER */
+
+.dash-container {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.dash-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 24px;
+    margin-bottom: 55px;
+
+    background: rgba(5, 13, 32, 0.88);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 12px;
+
+    backdrop-filter: blur(15px);
+}
+
+.dash-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    text-decoration: none;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dash-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.dash-brand span span {
+    color: #00e5ff;
+}
+
+.dash-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.dash-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #8ba4bd;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dash-live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #00ff9d;
+    box-shadow: 0 0 10px #00ff9d;
+    animation: livePulse 1.5s infinite;
+}
+
+.dash-user {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.dash-user-icon {
+    margin-right: 7px;
+    font-size: 16px;
+}
+
+.dash-logout {
+    padding: 10px 17px;
+
+    border: 1px solid rgba(255, 90, 110, 0.4);
+    border-radius: 5px;
+
+    color: #ff8290;
+    text-decoration: none;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.dash-logout:hover {
+    background: rgba(255, 60, 90, 0.12);
+    border-color: #ff8290;
+}
+
+
+/* =====================================================
+   WELCOME SECTION
+===================================================== */
+
+.dash-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 38px;
+}
+
+.dash-eyebrow {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.dash-welcome h1 {
+    margin: 18px 0 12px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 3.5vw, 38px);
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+.dash-welcome h1 span {
+    color: #00e5ff;
+}
+
+.dash-welcome p {
+    color: #91a4bd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dash-rank {
+    min-width: 170px;
+    padding: 20px;
+
+    background: rgba(0, 229, 255, 0.045);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 9px;
+}
+
+.dash-rank-label,
+.dash-rank-status {
+    display: block;
+    color: #8197ae;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dash-rank strong {
+    display: block;
+    margin: 12px 0;
+
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+}
+
+.dash-rank-status {
+    color: #00ff9d;
+}
+
+
+/* =====================================================
+   STATISTICS CARDS
+===================================================== */
+
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.dash-stat-card {
+    padding: 23px;
+
+    background: rgba(5, 13, 32, 0.88);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.dash-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #00e5ff;
+    box-shadow: 0 5px 25px rgba(0, 229, 255, 0.08);
+}
+
+.dash-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #9aabc2;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dash-stat-icon {
+    color: #00e5ff;
+    font-size: 22px;
+}
+
+.dash-stat-card > strong {
+    display: block;
+    margin: 20px 0 8px;
+
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+}
+
+.dash-stat-card small {
+    color: #71849d;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   MAIN CONTENT PANELS
+===================================================== */
+
+.dash-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+}
+
+.dash-panel {
+    padding: 27px;
+
+    background: rgba(5, 13, 32, 0.9);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+
+    backdrop-filter: blur(12px);
+}
+
+.dash-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dash-section-label {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.dash-panel-heading h2 {
+    margin: 10px 0 0;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.dash-panel-heading h2 span {
+    color: #00e5ff;
+}
+
+.dash-panel-number {
+    color: #687f9c;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   GAME CARD
+===================================================== */
+
+.dash-game-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 28px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(0, 180, 255, 0.13),
+            rgba(8, 20, 44, 0.85)
+        );
+
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 10px;
+}
+
+.dash-game-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+
+    background: rgba(0, 229, 255, 0.07);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 12px;
+}
+
+.dash-game-symbol img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.3));
+}
+
+.dash-game-info {
+    flex: 1;
+}
+
+.dash-game-category {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.dash-game-info h3 {
+    margin: 12px 0;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+}
+
+.dash-game-info p {
+    max-width: 400px;
+    color: #899bb2;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.dash-play-btn {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    margin-top: 15px;
+    padding: 13px 20px;
+
+    background: linear-gradient(100deg, #00bcd4, #006eff);
+    border-radius: 5px;
+
+    color: white;
+    text-decoration: none;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.dash-play-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.dash-play-btn span {
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   UPCOMING MISSIONS
+===================================================== */
+
+.dash-upcoming {
+    margin-top: 22px;
+}
+
+.dash-upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 17px 5px;
+    border-bottom: 1px solid rgba(130, 160, 200, 0.12);
+}
+
+.dash-upcoming-icon {
+    color: #00e5ff;
+    font-size: 21px;
+}
+
+.dash-upcoming-item > div {
+    flex: 1;
+}
+
+.dash-upcoming-item strong,
+.dash-upcoming-item small {
+    display: block;
+}
+
+.dash-upcoming-item strong {
+    color: #d9e7f5;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dash-upcoming-item small {
+    margin-top: 6px;
+    color: #71849d;
+    font-size: 10px;
+}
+
+.dash-coming {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   PERFORMANCE PANEL
+===================================================== */
+
+.dash-performance-list {
+    margin-top: 15px;
+}
+
+.dash-performance-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(130, 160, 200, 0.12);
+}
+
+.dash-performance-item span {
+    color: #91a4bd;
+    font-size: 11px;
+}
+
+.dash-performance-item strong {
+    color: #00e5ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+===================================================== */
+
+.dash-progress-section {
+    margin-top: 30px;
+}
+
+.dash-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    color: #91a4bd;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.dash-progress-heading strong {
+    color: #00e5ff;
+}
+
+.dash-progress-track {
+    width: 100%;
+    height: 7px;
+
+    background: rgba(130, 160, 200, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.dash-progress-fill {
+    height: 100%;
+    max-width: 100%;
+
+    background: linear-gradient(90deg, #006eff, #00e5ff);
+    border-radius: 20px;
+
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+    transition: width 0.5s ease;
+}
+
+
+/* =====================================================
+   ACCOUNT STATUS
+===================================================== */
+
+.dash-account-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 30px;
+    padding: 15px;
+
+    background: rgba(0, 255, 157, 0.045);
+    border: 1px solid rgba(0, 255, 157, 0.15);
+    border-radius: 7px;
+}
+
+.dash-account-status strong,
+.dash-account-status small {
+    display: block;
+}
+
+.dash-account-status strong {
+    color: #00ff9d;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dash-account-status small {
+    margin-top: 5px;
+    color: #8197ae;
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.dash-footer {
+    margin-top: 40px;
+    padding: 25px 10px;
+
+    text-align: center;
+
+    color: #71819d;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    line-height: 2;
+}
+
+.dash-footer .dash-live-dot {
+    margin-right: 8px;
+}
+
+.dash-footer p {
+    margin: 10px 0;
+}
+
+.dash-footer small {
+    color: #4e637c;
+    font-size: 8px;
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .dash-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dash-content {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .dash-container {
+        width: 94%;
+        padding-top: 18px;
+    }
+
+    .dash-navbar {
+        flex-wrap: wrap;
+        margin-bottom: 35px;
+    }
+
+    .dash-nav-right {
+        gap: 12px;
+    }
+
+    .dash-status {
+        display: none;
+    }
+
+    .dash-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dash-rank {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .dash-brand {
+        font-size: 13px;
+    }
+
+    .dash-nav-right {
+        gap: 10px;
+    }
+
+    .dash-user {
+        font-size: 8px;
+    }
+
+    .dash-logout {
+        padding: 8px;
+        font-size: 8px;
+    }
+
+    .dash-stats {
+        gap: 10px;
+    }
+
+    .dash-stat-card {
+        padding: 16px;
+    }
+
+    .dash-stat-card > strong {
+        font-size: 25px;
+    }
+
+    .dash-stat-top {
+        font-size: 8px;
+    }
+
+    .dash-panel {
+        padding: 18px;
+    }
+
+    .dash-game-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .dash-game-symbol {
+        width: 75px;
+        height: 75px;
+    }
+
+    .dash-game-symbol img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .dash-panel-heading h2 {
+        font-size: 13px;
+    }
+
+    .dash-coming {
+        font-size: 6px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dash-live-dot {
+        animation: none;
+    }
+
+    .dash-stat-card,
+    .dash-play-btn {
+        transition: none;
+    }
+
+}
